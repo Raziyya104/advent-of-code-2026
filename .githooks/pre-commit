@@ -1,0 +1,6 @@
+#!/bin/sh
+# Block commits containing unformatted Gleam. Fix with: make fmt
+if ! mise exec -- gleam format --check src test dev web/src >/dev/null 2>&1; then
+  echo "pre-commit: Gleam code isn't formatted. Run 'make fmt' and re-stage." >&2
+  exit 1
+fi

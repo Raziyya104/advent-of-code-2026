@@ -1,0 +1,12 @@
+/build
+web/build
+erl_crash.dump
+.DS_Store
+
+# Secrets
+.env
+
+# Puzzle inputs are personal — AoC asks they aren't shared.
+# Example inputs (N.example.txt) are committed.
+input/*/[0-9]*.txt
+!input/*/*.example.txt
