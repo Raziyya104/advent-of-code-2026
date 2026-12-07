@@ -25,7 +25,7 @@ My solutions to [Advent of Code 2026](https://adventofcode.com/2026), written in
 |---|---|
 | `make new DAY=8` | Creates `src/aoc_2026/day_8.gleam` and `input/2026/8.example.txt`, and fetches the input |
 | `make fetch DAY=8` | Fetches the input again if the file is empty |
-| `make run DAY=8` | Runs both parts, timed (`EXAMPLE=1` uses the example input) |
+| `make run DAY=8` | Runs both parts, timed (`EXAMPLE=1` uses the example input; `TIMEOUT=5000` gives up after 5 s, counting parse and both parts) |
 | `make run-all` | Runs every day |
 | `make test` | Runs gleeunit tests |
 | `make fmt` | Formats the code |

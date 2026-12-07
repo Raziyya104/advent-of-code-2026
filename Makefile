@@ -28,8 +28,8 @@ fetch: require-day ## (Re)fetch a day's input; only replaces an empty input file
 	$(GLEAM) dev -- new $(DAY) --year=$(YEAR) --fetch 2>&1 | grep -v "already exists" || true; \
 	[ -s $$f ] && echo "fetched $$f" || (echo "fetch failed — is AOC_COOKIE set in .env?"; exit 1)
 
-run: require-day ## Run a day (EXAMPLE=1 to use the example input)
-	$(GLEAM) dev -- run $(DAY) --year=$(YEAR) --timed $(if $(EXAMPLE),--example,)
+run: require-day ## Run a day (EXAMPLE=1 for example input, TIMEOUT=ms to cap the run)
+	$(GLEAM) dev -- run $(DAY) --year=$(YEAR) --timed $(if $(EXAMPLE),--example,) $(if $(TIMEOUT),--timeout=$(TIMEOUT),)
 
 run-all: ## Run every day
 	$(GLEAM) dev -- run all --year=$(YEAR) --timed
