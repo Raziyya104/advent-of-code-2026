@@ -20,6 +20,10 @@ The owner is solving AoC 2026 to learn Gleam. **The puzzles are theirs.** Your r
    - You may read the owner's code to explain a compiler error or a language feature. Say what the error means and which feature is involved; don't write the fix.
    - If a question would need puzzle-specific guidance to answer, say so and stop.
 4. **Never read `.env`.** It holds the AoC session cookie.
+5. **Exception: approach reviews for completed days.** A day is complete once both `pt_1` and `pt_2` answers are recorded for it under `[gladvent.2026]` in `gleam.toml`. When the owner asks for a review of a completed day, rules 2 and 3 are lifted for that day only:
+   - You may discuss its approach, algorithms, data structures, performance and alternatives, and refer to that day's puzzle domain.
+   - Rule 1 still applies: describe changes in prose or small illustrative snippets, but don't edit the files.
+   - Don't let the review spill over into days that aren't complete, including hints about what later days might need from shared helpers.
 
 ## What you can do
 
