@@ -1,5 +1,5 @@
+import gleam/float
 import gleam/int
-import gleam/io
 import gleam/string
 
 pub fn parse(input: String) -> #(String, Int, Int) {
@@ -19,6 +19,10 @@ pub fn pt_1(input: #(String, Int, Int)) {
 
 pub fn pt_2(input: #(String, Int, Int)) {
   let #(seed, start, length) = input
+  let new_start = start + 100_000_000_000_000
+  int.range(new_start, new_start + length, "", fn(passcode, n) {
+    passcode <> get_passcode_char_at(seed, n)
+  })
 }
 
 fn step(
@@ -28,7 +32,6 @@ fn step(
   start: Int,
   length: Int,
 ) -> String {
-  io.println(prev)
   case prev_length >= start - 1 + length {
     True -> string.slice(prev, start - 1, length)
     False -> {
@@ -46,4 +49,36 @@ fn pop_to_end(prev: String, n: Int, i: Int) -> String {
       pop_to_end(prev <> char, n, i - 1)
     }
   }
+}
+
+fn get_passcode_char_at(seed: String, n: Int) {
+  let seed_length = string.length(seed)
+
+  let i = n - seed_length
+
+  let triangle_step_below = get_triangle_number_step_below(i - 1)
+
+  let triangle_number_below = get_triangle_number(triangle_step_below)
+
+  let triangle_step = triangle_step_below + 1
+
+  let next_n = triangle_step + triangle_step - { i - triangle_number_below }
+
+  case next_n <= seed_length {
+    True -> {
+      let assert Ok(char) = seed |> string.slice(next_n - 1, 1) |> string.first
+      char
+    }
+    False -> get_passcode_char_at(seed, next_n)
+  }
+}
+
+fn get_triangle_number_step_below(n: Int) {
+  let assert Ok(root) = float.square_root(1.0 +. 8.0 *. int.to_float(n))
+  let approximate = { -1.0 +. root } /. 2.0
+  float.truncate(approximate)
+}
+
+fn get_triangle_number(n: Int) {
+  n * { n + 1 } / 2
 }
