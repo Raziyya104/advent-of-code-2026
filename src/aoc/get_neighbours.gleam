@@ -24,7 +24,7 @@ pub fn get_valid_neighbor_positions(grid: Grid, pos: Pos) -> List(Pos) {
     fn(valid_positions, offset) {
       let pos_to_try = Pos(pos.x + offset.x, pos.y + offset.y)
       case dict.get(grid.cells, pos_to_try) {
-        Ok(value) -> list.prepend(valid_positions, pos_to_try)
+        Ok(_) -> list.prepend(valid_positions, pos_to_try)
         Error(_) -> valid_positions
       }
     },
